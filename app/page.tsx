@@ -1,33 +1,36 @@
-"use client";
+import type { Metadata } from "next";
+import CredHill from "@/components/site/CredHill";
+import Education from "@/components/site/Education";
+import Experience from "@/components/site/Experience";
+import Hero from "@/components/site/Hero";
+import Projects from "@/components/site/Projects";
+import Skills from "@/components/site/Skills";
+import { SITE } from "@/data/site";
 
-import { navItems } from "@/data";
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-import Hero from "@/components/Hero";
-import Grid from "@/components/Grid";
-import Footer from "@/components/Footer";
-import Clients from "@/components/Clients";
-import Approach from "@/components/Approach";
-import Experience from "@/components/Experience";
-import RecentProjects from "@/components/RecentProjects";
-import { FloatingNav } from "@/components/ui/FloatingNavbar";
-import TimeLine from "@/components/Timeline";
-
-const Home = () => {
-  return (
-    <main className="relative bg-black-100 flex justify-center items-center flex-col overflow-hidden mx-auto sm:px-10 px-5">
-      <div className="max-w-7xl w-full">
-        <FloatingNav navItems={navItems} />
-        <Hero />
-        <Grid />
-        <RecentProjects />
-        {/* <Clients /> */}
-        <TimeLine />
-        <Experience />
-        {/* <Approach /> */}
-        <Footer />
-      </div>
-    </main>
-  );
+const PERSON = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  url: SITE.url,
+  jobTitle: "Senior Software Engineer",
+  worksFor: { "@type": "Organization", name: "Nuvoretail", url: "https://www.nuvoretail.com" },
+  address: { "@type": "PostalAddress", addressLocality: "New Delhi", addressCountry: "IN" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "United College of Engineering and Research" },
+  sameAs: [SITE.github, SITE.linkedin, SITE.twitter],
 };
 
-export default Home;
+export default function Home() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON).replace(/</g, "\\u003c") }} />
+      <Hero />
+      <Experience />
+      <CredHill />
+      <Projects />
+      <Skills />
+      <Education />
+    </>
+  );
+}
