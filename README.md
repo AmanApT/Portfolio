@@ -1,31 +1,30 @@
-# Aman Pathak - Freelance Web Developer Portfolio
-Deployment Link : https://aman-ap-portfolio.netlify.app/
-<img width="948" alt="Portfolio" src="https://github.com/user-attachments/assets/f3f91785-407d-41a0-9b21-68c638fdd00f" />
+# Aman Pathak: portfolio
 
+The code behind [aman.credhill.in](https://aman.credhill.in). One page about my work at Nuvoretail, [CredHill](https://credhill.in) and my other projects, and a page for each project.
 
-## How to Run Locally
+Built with Next.js 15, React 19, TypeScript and Tailwind CSS, in CredHill's design system.
 
-If you want to run this portfolio locally, follow these steps:
+## Run it
 
-1. Clone the repository: `git clone https://github.com/AmanApT/Portfolio.git`
-2. Navigate to the project directory: `cd [project directory]
-3. Install dependencies: `npm install` or `yarn install`
-4. Run the project: `npm run dev` 
+```bash
+npm install
+npm run dev
+```
+
+`npm run build` also checks the types and lints.
+
+## Where things are
+
+| To change | Open |
+|---|---|
+| Name, links, roles, skills, education | `data/site.ts` |
+| The job queue on the home page | `lib/jobQueue.ts` (its rules), `components/site/QueueDemo.tsx` (its look) |
+| Projects and their pages | `data/projects.ts` |
+| The sections of the home page | `components/site` |
+| Colours, spacing, corners | `app/globals.css`, `tailwind.config.ts` |
+| CredHill's screenshots | `public/product` (copied from CredHill's own site) |
+| The card shown when a link is shared | `app/opengraph-image.png` |
 
 ## Contact
 
-I'm always open to new opportunities and collaborations. Feel free to reach out to me:
-
-- Email: amanasstudent@gmail.com
-- LinkedIn: https://www.linkedin.com/in/aman-pathak-original/
-- Portfolio: https://aman-ap-portfolio.netlify.app/
-
-## Let's Connect
-
-If you find my work interesting, let's connect on social media:
-
-- Twitter: https://twitter.com/Aman__Ap
-
-Thank you for visiting my portfolio! I'm excited about the possibilities of working together on future projects.
-
-
+[amanpathak.connect@gmail.com](mailto:amanpathak.connect@gmail.com) · [LinkedIn](https://www.linkedin.com/in/aman-pathak-original/) · [GitHub](https://github.com/AmanApT)

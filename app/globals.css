@@ -1,85 +1,295 @@
+/* Figtree, served from our own site (public/fonts). "Figtree Fallback" is Arial
+   at Figtree's proportions, so the text doesn't jump when Figtree arrives. */
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/figtree-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/figtree-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: italic;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/figtree-latin-ext-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: italic;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/figtree-latin-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 100.72%;
+  ascent-override: 94.32%;
+  descent-override: 24.82%;
+  line-gap-override: 0%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* CredHill's tokens, as its website uses them: always light, always orange. */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+    color-scheme: light;
 
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+    --canvas: #ecebe7;
+    --soft: #faf9f7;
+    --soft-2: #f3f2ee;
+    --line: #e8e6e1;
+    --line-strong: #dcd9d2;
+    --ink: #1c1b19;
+    --ink-2: #5c5a54;
+    --ink-3: #6d6961;
+    --ink-hover: #2e2c29;
+    --tick: #8c887f;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
+    /* A state, and only a state. */
+    --good: #17694a;
+    --good-bg: #e6f4ec;
+    --warn: #8a5300;
+    --warn-bg: #fdf1dc;
+    --bad: #b3261e;
+    --bad-bg: #fdeceb;
 
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
+    /* 500 fills, 600 colours a link, 50 tints what's chosen, 300 is the dot on a black tab. */
+    --brand-50: #fff1e6;
+    --brand-100: #ffe4cf;
+    --brand-200: #fdcfa9;
+    --brand-300: #fdba74;
+    --brand-400: #f59a4a;
+    --brand-500: #ea6a0c;
+    --brand-600: #b54807;
+    --brand-700: #a14108;
+    --brand-800: #7f340a;
 
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 10% 3.9%;
-
-    --radius: 0.5rem;
+    --s-3: 0.75rem; --s-3-5: 0.875rem; --s-4: 1rem; --s-5: 1.25rem; --s-6: 1.5rem; --s-7: 1.75rem; --s-8: 2rem;
+    --h-9: 2.25rem; --h-10: 2.5rem; --th-h: 2.625rem;
+    --row-h: 3.5rem;
+    --row-pad: 0.625rem;
   }
 
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+  html {
+    background: var(--canvas);
+    scrollbar-width: thin;
+    scrollbar-color: #cfccc4 transparent;
+    /* What a link jumps to, or Tab reaches, comes clear of the floating header. */
+    scroll-padding-top: 5.5rem;
   }
-}
-
-@layer base {
-  * {
-    @apply border-border !scroll-smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
-    @apply bg-background text-foreground;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  button {
-    @apply active:outline-none;
+  ::selection {
+    background: color-mix(in srgb, var(--brand-500) 22%, transparent);
+  }
+  :where(a, button, summary, [type="checkbox"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--brand-600);
+    outline-offset: 2px;
   }
 }
 
-@layer utilities {
-  .heading {
-    @apply font-bold text-4xl md:text-5xl text-center;
+@layer components {
+  table:where(.ds-table) {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--ink);
+  }
+  :where(.ds-table) th {
+    height: var(--th-h);
+    padding: 0 var(--s-3);
+    border-bottom: 1px solid var(--line);
+    background: var(--soft);
+    color: var(--ink-3);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.125rem;
+    white-space: nowrap;
+  }
+  :where(.ds-table) td {
+    height: var(--row-h);
+    padding: var(--row-pad) var(--s-3);
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  :where(.ds-table) :is(th, td):first-child {
+    padding-left: var(--s-5);
+  }
+  :where(.ds-table) :is(th, td):last-child {
+    padding-right: var(--s-5);
+  }
+  :where(.ds-table) :where(tbody:last-child, tfoot) > tr:last-child > td {
+    border-bottom: 0;
+  }
+  :where(.ds-table) tfoot td {
+    background: var(--soft);
+    font-weight: 500;
+  }
+  :where(.ds-table) tbody > tr {
+    transition: background-color 0.12s ease;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* A tick box: the native control, drawn to match. */
+  .ds-check {
+    appearance: none;
+    display: inline-grid;
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    place-content: center;
+    border: 1.5px solid var(--tick);
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+  }
+  .ds-check:hover:not(:disabled) {
+    border-color: var(--brand-500);
+  }
+  .ds-check::before {
+    content: "";
+    width: 0.5625rem;
+    height: 0.3125rem;
+    border: 2px solid #fff;
+    border-top: 0;
+    border-right: 0;
+    transform: translateY(-1px) rotate(-45deg) scale(0);
+    transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ds-check:is(:checked, :indeterminate) {
+    border-color: var(--brand-500);
+    background: var(--brand-500);
+  }
+  .ds-check:checked::before {
+    transform: translateY(-1px) rotate(-45deg) scale(1);
+  }
+  .ds-check:indeterminate::before {
+    width: 0.5625rem;
+    height: 0;
+    border-width: 0 0 2px;
+    transform: none;
+  }
+  .ds-check:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* A slider: the accent up to where it stands (--at). */
+  .ds-range {
+    appearance: none;
+    width: 100%;
+    height: 1.5rem;
+    background: linear-gradient(90deg, var(--brand-500) var(--at), var(--line-strong) var(--at)) center / 100% 4px no-repeat;
+    cursor: pointer;
+  }
+  .ds-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 5px solid var(--brand-500);
+    border-radius: 99px;
+    background: #fff;
+  }
+  .ds-range::-moz-range-thumb {
+    width: 0.625rem;
+    height: 0.625rem;
+    border: 5px solid var(--brand-500);
+    border-radius: 99px;
+    background: #fff;
+  }
+  .ds-range:focus-visible {
+    outline: 2px solid var(--brand-600);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* The main button: the accent, a shade deeper towards its foot, and deep
+     enough at the top for white words on it in every accent (4.5 to 1). */
+  .btn-primary {
+    background-color: var(--brand-600);
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--brand-500) 45%, var(--brand-600)), var(--brand-600));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 1px 2px rgb(28 27 25 / 0.16);
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(0.95);
+  }
+}
+
+/* ── Motion ── CSS only: everything is in the page from the start, and comes in once. */
+@keyframes rise-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes tab-in  { from { opacity: 0; transform: translateY(4px); } }
+.section-in { animation: rise-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.tab-in { animation: tab-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+/* A text cursor: still while it types, blinking a few times once it is done, then gone. */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  background: var(--brand-500);
+}
+.caret-rest {
+  opacity: 0;
+  animation: blink-out 1s steps(1) 4;
+}
+@keyframes blink-out { 0% { opacity: 1; } 50% { opacity: 0; } }
+.btn-motion:active:not(:disabled) {
+  transform: scale(0.98);
+  transition-duration: 80ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-in,
+  .tab-in,
+  .caret-rest { animation: none; }
+  .btn-motion:active:not(:disabled) { transform: none; }
+}
+
+/* High contrast paints every background in one colour: what only a background says gets a line. */
+@media (forced-colors: active) {
+  :is([data-chosen], [aria-pressed="true"]):not(:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .btn-primary {
+    border: 1px solid ButtonText;
   }
 }

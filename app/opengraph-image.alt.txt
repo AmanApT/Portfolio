@@ -1,0 +1,1 @@
+Aman Pathak, senior software engineer: distributed systems and AI agents. A job queue with Kafka, three workers and Redis, one worker down
